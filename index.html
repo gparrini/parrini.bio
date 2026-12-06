@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html.plk-on{overflow:hidden;background:#0d0d0d}#plk{display:none}html.plk-on #plk{display:block;position:fixed;inset:0;z-index:2147483000;background:#0d0d0d}html.plk-on body *{animation-play-state:paused!important}</style>
+<script>(function(d,h){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("plk-on");setTimeout(function(){if(!window.__plk){h.classList.remove("plk-on");d.dispatchEvent(new Event("plk:done"))}},4000)})(document,document.documentElement)</script>
 <title>Parrini Dev | Soluções digitais sob medida</title>
 <meta name="description" content="Sites, sistemas e automações sob medida para o seu negócio vender mais. Veja uma prévia com o nome do seu negócio antes de decidir.">
 <meta name="theme-color" content="#0d0d0d">
@@ -274,6 +276,7 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
+<div id="plk" data-gif="Giuseppe.gif" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -726,11 +729,16 @@ img{display:block;max-width:100%}
   document.getElementById('toTop').addEventListener('click',function(){ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
 
   /* reveal */
-  var rv=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-    rv.forEach(function(el){io.observe(el)});
-  }else rv.forEach(function(el){el.classList.add('in')});
+  function startReveal(){
+    var rv=document.querySelectorAll('.rv');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+      rv.forEach(function(el){io.observe(el)});
+    }else rv.forEach(function(el){el.classList.add('in')});
+  }
+  /* espera o loader de abertura (loader.js) terminar */
+  if(document.documentElement.classList.contains('plk-on'))document.addEventListener('plk:done',startReveal,{once:true});
+  else startReveal();
 
   /* botão flutuante aparece depois do hero */
   var fab=document.getElementById('fab'),cta=document.querySelector('.hero-cta'),fin=document.querySelector('.final');
@@ -742,5 +750,6 @@ img{display:block;max-width:100%}
 
 })();
 </script>
+<script src="loader.js" defer></script>
 </body>
 </html>
