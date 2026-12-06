@@ -90,10 +90,7 @@ img{display:block;max-width:100%}
 .hero .h1{margin:4px 0 20px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .art{position:relative;justify-self:center;width:min(300px,72vw)}
-.plock{--plock-w:240px;width:var(--plock-w);max-width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
-.plock>img:first-child{width:100%;height:auto;image-rendering:pixelated}
-.plock>img+img{width:90%;height:auto}
-.art .plock{--plock-w:min(300px,72vw)}
+.art .gif{width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated}
 
 /* faixa */
 .marq-wrap{overflow:hidden;padding:20px 0 6px}
@@ -170,7 +167,7 @@ img{display:block;max-width:100%}
 .scard-cta .btn{align-self:flex-start;margin-top:6px}
 .scard-cta .sc-text{justify-content:center}
 .cta-art{display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;border-radius:20px;background:var(--bg);padding:24px}
-.cta-art .plock{--plock-w:min(240px,32vh)}
+.cta-gif{width:min(240px,32vh);height:auto;aspect-ratio:1;image-rendering:pixelated}
 
 .hs-ui{display:none}
 .hs-on .hs-ui{display:flex}
@@ -198,6 +195,7 @@ img{display:block;max-width:100%}
 @media(max-width:899px){
   .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(13,13,13,.94)}
   .scard{box-shadow:none}
+  .art .gif{margin-top:-25%;transform:translateX(-9.4%)}
   .hs-on .scard{gap:12px;padding:18px}
   .hs-on .scard h3{font-size:clamp(24px,4.2vh,36px)}
   .hs-on .sc-num{font-size:40px}
@@ -243,7 +241,8 @@ img{display:block;max-width:100%}
 .port strong{display:block;font-size:16px}
 .port span{color:var(--mut);font-size:14px}
 .port em{font-style:normal;color:var(--or);display:grid}
-.foot-plock{--plock-w:130px;margin:30px auto 0}
+.foot-gif{display:block;width:88px;height:88px;margin:26px auto 0;image-rendering:pixelated}
+.foot-logo{display:block;margin:12px auto 0;height:26px;width:auto}
 .copy{margin-top:18px;color:#71717a;font-size:12px;text-align:center}
 .totop{display:flex;margin:26px auto 0;min-height:46px;cursor:pointer;background:none;font-family:inherit}
 .totop:hover{border-color:var(--or)}
@@ -262,7 +261,6 @@ img{display:block;max-width:100%}
   .hero{padding-top:150px}
   .hero-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,.6fr);gap:40px}
   .art{width:min(340px,100%)}
-  .art .plock{--plock-w:300px}
   .monthly{grid-template-columns:minmax(0,1fr) auto;align-items:center}
   .who{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
 }
@@ -301,8 +299,8 @@ img{display:block;max-width:100%}
           <a class="btn btn-ghost" href="#solucoes">O que você precisa?</a>
         </div>
       </div>
-      <div class="art rv" style="--d:.2s">
-        <div class="plock" data-theme="dark"><img src="Giuseppe.gif" alt="" width="64" height="64"><img src="parrini-dev-logo-dark.svg" alt="Parrini Dev" width="125" height="30"></div>
+      <div class="art rv" style="--d:.2s" aria-hidden="true">
+        <img class="gif" src="Giuseppe.gif" alt="" width="64" height="64">
       </div>
     </div>
   </section>
@@ -462,7 +460,7 @@ img{display:block;max-width:100%}
             <p>Me conta o que você vende e eu preparo uma prévia com o nome do seu negócio.</p>
             <a class="btn btn-dark" href="https://wa.me/5561984474187" data-msg="Oi Giuseppe! Vi seus projetos e quero uma prévia para o meu negócio.">Quero minha prévia <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
           </div>
-          <div class="cta-art"><div class="plock" data-theme="dark"><img src="Giuseppe.gif" alt="" width="64" height="64"><img src="parrini-dev-logo-dark.svg" alt="Parrini Dev" width="125" height="30"></div></div>
+          <div class="cta-art"><img class="cta-gif" src="Giuseppe.gif" alt="" width="64" height="64"><img src="parrini-dev-logo-dark.svg" alt="Parrini Dev" width="188" height="45"></div>
         </article>
       </div>
       <div class="hs-ui hs-rail" id="hsRail" aria-label="Projetos"></div>
@@ -541,7 +539,8 @@ img{display:block;max-width:100%}
       <div><strong>Quer ver mais do meu trabalho?</strong><span>Portfólio completo, projetos e certificados</span></div>
       <em aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></em>
     </a>
-    <div class="plock foot-plock" data-theme="dark"><img src="Giuseppe.gif" alt="Giuseppe programando em sua mesa" width="64" height="64" loading="lazy"><img src="parrini-dev-logo-dark.svg" alt="Parrini Dev" width="125" height="30" loading="lazy"></div>
+    <img class="foot-gif" src="Giuseppe.gif" alt="Giuseppe programando em sua mesa" width="88" height="88" loading="lazy">
+    <img class="foot-logo" src="parrini-dev-logo-dark.svg" alt="Parrini Dev" width="125" height="30" loading="lazy">
     <button type="button" class="btn btn-ghost totop" id="toTop">Voltar ao topo <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
     <p class="copy">© 2026 Parrini Dev · Brasília</p>
   </div>
@@ -743,6 +742,5 @@ img{display:block;max-width:100%}
 
 })();
 </script>
-<script src="plock.js" defer></script>
 </body>
 </html>
