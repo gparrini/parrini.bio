@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html.plk-on{overflow:hidden;background:#0d0d0d}#plk{display:none}html.plk-on #plk{display:block;position:fixed;inset:0;z-index:2147483000;background:#0d0d0d}html.plk-on body *{animation-play-state:paused!important}</style>
-<script>(function(d,h){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("plk-on");setTimeout(function(){if(!window.__plk){h.classList.remove("plk-on");d.dispatchEvent(new Event("plk:done"))}},4000)})(document,document.documentElement)</script>
+<script>(function(d,h){try{if(sessionStorage.getItem("plk"))return;sessionStorage.setItem("plk","1")}catch(e){}if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("plk-on");setTimeout(function(){if(!window.__plk){h.classList.remove("plk-on");d.dispatchEvent(new Event("plk:done"))}},4000)})(document,document.documentElement)</script>
 <title>Parrini Dev | Soluções digitais sob medida</title>
 <meta name="description" content="Sites, sistemas e automações sob medida para o seu negócio vender mais. Veja uma prévia com o nome do seu negócio antes de decidir.">
 <meta name="theme-color" content="#0d0d0d">
